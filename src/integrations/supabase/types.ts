@@ -14,7 +14,356 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      alerts: {
+        Row: {
+          alert_type: string
+          created_at: string | null
+          created_by: string | null
+          expires_at: string | null
+          id: string
+          is_active: boolean | null
+          latitude: number | null
+          location: string
+          longitude: number | null
+          message: string
+          radius_km: number | null
+          severity: Database["public"]["Enums"]["case_priority"] | null
+          title: string
+        }
+        Insert: {
+          alert_type: string
+          created_at?: string | null
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          latitude?: number | null
+          location: string
+          longitude?: number | null
+          message: string
+          radius_km?: number | null
+          severity?: Database["public"]["Enums"]["case_priority"] | null
+          title: string
+        }
+        Update: {
+          alert_type?: string
+          created_at?: string | null
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          latitude?: number | null
+          location?: string
+          longitude?: number | null
+          message?: string
+          radius_km?: number | null
+          severity?: Database["public"]["Enums"]["case_priority"] | null
+          title?: string
+        }
+        Relationships: []
+      }
+      case_reviews: {
+        Row: {
+          case_id: string | null
+          created_at: string | null
+          decision: string
+          id: string
+          notes: string | null
+          review_type: string
+          reviewer_id: string | null
+        }
+        Insert: {
+          case_id?: string | null
+          created_at?: string | null
+          decision: string
+          id?: string
+          notes?: string | null
+          review_type: string
+          reviewer_id?: string | null
+        }
+        Update: {
+          case_id?: string | null
+          created_at?: string | null
+          decision?: string
+          id?: string
+          notes?: string | null
+          review_type?: string
+          reviewer_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "case_reviews_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "legal_cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      case_votes: {
+        Row: {
+          case_id: string | null
+          created_at: string | null
+          id: string
+          user_id: string | null
+        }
+        Insert: {
+          case_id?: string | null
+          created_at?: string | null
+          id?: string
+          user_id?: string | null
+        }
+        Update: {
+          case_id?: string | null
+          created_at?: string | null
+          id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "case_votes_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "legal_cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      donations: {
+        Row: {
+          amount: number
+          case_id: string | null
+          cause: string | null
+          created_at: string | null
+          currency: string | null
+          donation_type: string
+          donor_id: string | null
+          id: string
+          status: string | null
+          transaction_id: string | null
+        }
+        Insert: {
+          amount: number
+          case_id?: string | null
+          cause?: string | null
+          created_at?: string | null
+          currency?: string | null
+          donation_type: string
+          donor_id?: string | null
+          id?: string
+          status?: string | null
+          transaction_id?: string | null
+        }
+        Update: {
+          amount?: number
+          case_id?: string | null
+          cause?: string | null
+          created_at?: string | null
+          currency?: string | null
+          donation_type?: string
+          donor_id?: string | null
+          id?: string
+          status?: string | null
+          transaction_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "donations_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "legal_cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      environmental_reports: {
+        Row: {
+          created_at: string | null
+          description: string
+          evidence_urls: string[] | null
+          id: string
+          is_anonymous: boolean | null
+          latitude: number | null
+          location: string
+          longitude: number | null
+          report_type: string
+          severity: Database["public"]["Enums"]["case_priority"] | null
+          status: Database["public"]["Enums"]["case_status"] | null
+          title: string
+          updated_at: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description: string
+          evidence_urls?: string[] | null
+          id?: string
+          is_anonymous?: boolean | null
+          latitude?: number | null
+          location: string
+          longitude?: number | null
+          report_type: string
+          severity?: Database["public"]["Enums"]["case_priority"] | null
+          status?: Database["public"]["Enums"]["case_status"] | null
+          title: string
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string
+          evidence_urls?: string[] | null
+          id?: string
+          is_anonymous?: boolean | null
+          latitude?: number | null
+          location?: string
+          longitude?: number | null
+          report_type?: string
+          severity?: Database["public"]["Enums"]["case_priority"] | null
+          status?: Database["public"]["Enums"]["case_status"] | null
+          title?: string
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      legal_cases: {
+        Row: {
+          assigned_to: string | null
+          category: string
+          created_at: string | null
+          description: string
+          evidence_urls: string[] | null
+          filed_at: string | null
+          id: string
+          is_anonymous: boolean | null
+          latitude: number | null
+          location: string
+          longitude: number | null
+          priority: Database["public"]["Enums"]["case_priority"] | null
+          resolved_at: string | null
+          status: Database["public"]["Enums"]["case_status"] | null
+          title: string
+          updated_at: string | null
+          user_id: string | null
+          votes_count: number | null
+        }
+        Insert: {
+          assigned_to?: string | null
+          category: string
+          created_at?: string | null
+          description: string
+          evidence_urls?: string[] | null
+          filed_at?: string | null
+          id?: string
+          is_anonymous?: boolean | null
+          latitude?: number | null
+          location: string
+          longitude?: number | null
+          priority?: Database["public"]["Enums"]["case_priority"] | null
+          resolved_at?: string | null
+          status?: Database["public"]["Enums"]["case_status"] | null
+          title: string
+          updated_at?: string | null
+          user_id?: string | null
+          votes_count?: number | null
+        }
+        Update: {
+          assigned_to?: string | null
+          category?: string
+          created_at?: string | null
+          description?: string
+          evidence_urls?: string[] | null
+          filed_at?: string | null
+          id?: string
+          is_anonymous?: boolean | null
+          latitude?: number | null
+          location?: string
+          longitude?: number | null
+          priority?: Database["public"]["Enums"]["case_priority"] | null
+          resolved_at?: string | null
+          status?: Database["public"]["Enums"]["case_status"] | null
+          title?: string
+          updated_at?: string | null
+          user_id?: string | null
+          votes_count?: number | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string | null
+          email: string | null
+          full_name: string | null
+          id: string
+          organization: string | null
+          phone: string | null
+          role: Database["public"]["Enums"]["user_role"]
+          updated_at: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string | null
+          email?: string | null
+          full_name?: string | null
+          id: string
+          organization?: string | null
+          phone?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
+          updated_at?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string | null
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          organization?: string | null
+          phone?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      sms_notifications: {
+        Row: {
+          alert_id: string | null
+          created_at: string | null
+          id: string
+          message: string
+          phone: string
+          status: string | null
+          user_id: string | null
+        }
+        Insert: {
+          alert_id?: string | null
+          created_at?: string | null
+          id?: string
+          message: string
+          phone: string
+          status?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          alert_id?: string | null
+          created_at?: string | null
+          id?: string
+          message?: string
+          phone?: string
+          status?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sms_notifications_alert_id_fkey"
+            columns: ["alert_id"]
+            isOneToOne: false
+            referencedRelation: "alerts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +372,21 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      case_priority: "low" | "medium" | "high" | "critical"
+      case_status:
+        | "pending"
+        | "under_review"
+        | "verified"
+        | "filed"
+        | "resolved"
+        | "rejected"
+      user_role:
+        | "public"
+        | "ngo"
+        | "government"
+        | "first_responder"
+        | "donor"
+        | "researcher"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +513,24 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      case_priority: ["low", "medium", "high", "critical"],
+      case_status: [
+        "pending",
+        "under_review",
+        "verified",
+        "filed",
+        "resolved",
+        "rejected",
+      ],
+      user_role: [
+        "public",
+        "ngo",
+        "government",
+        "first_responder",
+        "donor",
+        "researcher",
+      ],
+    },
   },
 } as const
