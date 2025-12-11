@@ -75,34 +75,56 @@ export function InteractiveMap({
   };
 
   return (
-    <div className="relative rounded-xl overflow-hidden border border-border" style={{ height }}>
-      {/* Map Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100">
-        {/* Grid Pattern */}
+    <div className="relative rounded-xl overflow-hidden border border-border shadow-lg" style={{ height }}>
+      {/* Realistic Map Background */}
+      <div className="absolute inset-0">
+        {/* Base terrain layer */}
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-amber-50 to-blue-100" />
+        
+        {/* Topographic contour lines */}
         <div 
-          className="absolute inset-0 opacity-20"
+          className="absolute inset-0 opacity-10"
           style={{
             backgroundImage: `
-              linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px)
+              repeating-linear-gradient(0deg, transparent, transparent 35px, rgba(0,0,0,0.15) 35px, rgba(0,0,0,0.15) 36px),
+              repeating-linear-gradient(90deg, transparent, transparent 35px, rgba(0,0,0,0.15) 35px, rgba(0,0,0,0.15) 36px),
+              repeating-linear-gradient(45deg, transparent, transparent 70px, rgba(0,0,0,0.08) 70px, rgba(0,0,0,0.08) 71px)
             `,
-            backgroundSize: `${currentZoom * 4}px ${currentZoom * 4}px`,
           }}
         />
         
-        {/* Simulated roads */}
+        {/* Urban areas */}
+        <div className="absolute top-1/3 left-1/3 w-48 h-48 bg-gray-200/60 rounded-lg shadow-inner" />
+        <div className="absolute bottom-1/4 right-1/4 w-32 h-32 bg-gray-200/50 rounded-lg shadow-inner" />
+        
+        {/* Green spaces / parks */}
+        <div className="absolute top-1/4 right-1/3 w-40 h-40 bg-emerald-200/50 rounded-full blur-sm" />
+        <div className="absolute bottom-1/3 left-1/4 w-32 h-32 bg-emerald-300/40 rounded-full blur-sm" />
+        
+        {/* Major roads network */}
         <div className="absolute inset-0">
-          <div className="absolute top-1/4 left-0 right-0 h-1 bg-gray-300/50" />
-          <div className="absolute top-2/4 left-0 right-0 h-2 bg-gray-400/50" />
-          <div className="absolute top-3/4 left-0 right-0 h-1 bg-gray-300/50" />
-          <div className="absolute left-1/4 top-0 bottom-0 w-1 bg-gray-300/50" />
-          <div className="absolute left-2/4 top-0 bottom-0 w-2 bg-gray-400/50" />
-          <div className="absolute left-3/4 top-0 bottom-0 w-1 bg-gray-300/50" />
+          {/* Highways */}
+          <div className="absolute top-1/3 left-0 right-0 h-2 bg-amber-600/40 shadow-md" style={{ transform: 'rotate(-2deg)' }} />
+          <div className="absolute top-2/3 left-0 right-0 h-2 bg-amber-600/40 shadow-md" style={{ transform: 'rotate(1deg)' }} />
+          <div className="absolute left-1/3 top-0 bottom-0 w-2 bg-amber-600/40 shadow-md" style={{ transform: 'rotate(-1deg)' }} />
+          <div className="absolute left-2/3 top-0 bottom-0 w-2 bg-amber-600/40 shadow-md" style={{ transform: 'rotate(2deg)' }} />
+          
+          {/* Arterial roads */}
+          <div className="absolute top-1/4 left-0 right-0 h-1 bg-gray-500/30" />
+          <div className="absolute top-1/2 left-0 right-0 h-1 bg-gray-500/30" />
+          <div className="absolute top-3/4 left-0 right-0 h-1 bg-gray-500/30" />
+          <div className="absolute left-1/4 top-0 bottom-0 w-1 bg-gray-500/30" />
+          <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-gray-500/30" />
+          <div className="absolute left-3/4 top-0 bottom-0 w-1 bg-gray-500/30" />
         </div>
 
-        {/* Water bodies */}
-        <div className="absolute bottom-10 right-10 w-32 h-20 rounded-full bg-blue-300/40 blur-sm" />
-        <div className="absolute top-20 left-20 w-24 h-16 rounded-full bg-blue-300/30 blur-sm" />
+        {/* Rivers and water bodies */}
+        <div className="absolute top-1/2 left-0 right-0 h-8 bg-gradient-to-r from-blue-400/0 via-blue-400/60 to-blue-400/0 blur-[2px]" style={{ transform: 'rotate(-3deg) translateY(-50px)' }} />
+        <div className="absolute bottom-20 right-16 w-40 h-32 bg-blue-400/50 rounded-[40%_60%_50%_70%] shadow-inner" />
+        <div className="absolute top-16 left-20 w-28 h-20 bg-blue-300/40 rounded-[60%_40%_70%_50%] shadow-inner" />
+        
+        {/* Industrial zones */}
+        <div className="absolute top-10 right-10 w-24 h-24 bg-gray-400/30 border border-gray-500/40" />
       </div>
 
       {/* Markers */}
