@@ -5,7 +5,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Shield, Users, Building2, Stethoscope, Heart, Microscope, Loader2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
@@ -157,17 +156,22 @@ export default function Auth() {
 
   return (
     <div className="min-h-screen flex items-center justify-center gradient-hero p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <div className="flex justify-center mb-4">
-            <div className="h-12 w-12 rounded-xl gradient-primary flex items-center justify-center">
-              <Shield className="h-6 w-6 text-primary-foreground" />
+      <Card className="w-full max-w-md shadow-xl">
+        <CardHeader className="text-center space-y-6 pt-8">
+          <div className="flex justify-center">
+            <div className="relative">
+              <div className="h-20 w-20 rounded-2xl gradient-primary flex items-center justify-center shadow-glow animate-pulse-slow">
+                <Shield className="h-10 w-10 text-primary-foreground" />
+              </div>
+              <div className="absolute -inset-1 gradient-primary rounded-2xl blur opacity-30 animate-pulse" />
             </div>
           </div>
-          <CardTitle className="font-display text-2xl">ALERTRIX</CardTitle>
-          <CardDescription>
-            Environmental Monitoring & Disaster Management
-          </CardDescription>
+          <div className="space-y-2">
+            <CardTitle className="font-display text-3xl tracking-tight text-gradient">ALERTRIX</CardTitle>
+            <CardDescription className="text-base">
+              AI-Powered Environmental Monitoring & Disaster Management Platform
+            </CardDescription>
+          </div>
         </CardHeader>
         <CardContent>
           <Tabs value={activeTab} onValueChange={setActiveTab}>
@@ -240,23 +244,32 @@ export default function Auth() {
                     required
                   />
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-3">
                   <Label>Select Your Role</Label>
-                  <Select value={role} onValueChange={(v) => setRole(v as UserRole)}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select role" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {roles.map((r) => (
-                        <SelectItem key={r.value} value={r.value}>
-                          <div className="flex items-center gap-2">
-                            <r.icon className="h-4 w-4" />
-                            <span>{r.label}</span>
-                          </div>
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <div className="grid grid-cols-2 gap-2">
+                    {roles.map((r) => (
+                      <button
+                        key={r.value}
+                        type="button"
+                        onClick={() => setRole(r.value)}
+                        className={`flex flex-col items-center gap-1.5 p-3 rounded-lg border-2 transition-all ${
+                          role === r.value
+                            ? "border-primary bg-primary/10 shadow-sm"
+                            : "border-border bg-card hover:border-primary/50 hover:bg-muted/50"
+                        }`}
+                      >
+                        <div className={`p-2 rounded-lg ${role === r.value ? "bg-primary/20" : "bg-muted"}`}>
+                          <r.icon className={`h-5 w-5 ${role === r.value ? "text-primary" : "text-muted-foreground"}`} />
+                        </div>
+                        <span className={`text-xs font-medium ${role === r.value ? "text-primary" : "text-foreground"}`}>
+                          {r.label}
+                        </span>
+                        <span className="text-[10px] text-muted-foreground text-center leading-tight">
+                          {r.description}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
                 {showOrganizationField && (
                   <div className="space-y-2">
